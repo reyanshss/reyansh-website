@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World — Reyansh is coming!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #fdf9f4;
+      color: #2c2c2a;
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2.5rem;
+      border-bottom: 0.5px solid #e0dcd4;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #2c2c2a;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: #5f5e5a;
+      font-style: italic;
+    }
+
+    .countdown-wrap {
+      background: #f1efe8;
+      border-radius: 12px;
+      border: 0.5px solid #d3d1c7;
+      padding: 1.75rem 1rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .countdown-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 1.25rem;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 68px;
+    }
+
+    .cd-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1;
+      color: #2c2c2a;
+    }
+
+    .cd-name {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888780;
+    }
+
+    .cd-sep {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      color: #b4b2a9;
+      padding-top: 2px;
+    }
+
+    .arrived-msg {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      text-align: center;
+      color: #2c2c2a;
+      display: none;
+    }
+
+    .poem-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .poem-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+      color: #2c2c2a;
+    }
+
+    .poem-author {
+      font-size: 13px;
+      font-style: italic;
+      color: #5f5e5a;
+      margin-bottom: 2rem;
+    }
+
+    .stanza {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.9;
+      color: #2c2c2a;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #888780;
+      border-top: 0.5px solid #e0dcd4;
+      padding-top: 1.5rem;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 28px; }
+      .cd-num { font-size: 30px; }
+      .cd-unit { min-width: 52px; }
+      .stanza { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="hero">
+      <p class="hero-eyebrow">Coming soon</p>
+      <h1 class="hero-title">Hello, World.<br>I am Reyansh.</h1>
+      <p class="hero-sub">Still inside, but counting down&hellip;</p>
+    </div>
+
+    <div class="countdown-wrap">
+      <p class="countdown-label">Arrival in</p>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-name">days</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-name">hours</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-name">mins</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-name">secs</span></div>
+      </div>
+      <p id="arrived-msg" class="arrived-msg">He is here! Welcome, Reyansh! &#127775;</p>
+    </div>
+
+    <div class="poem-section">
+      <h2 class="poem-title">Happy Mother's Day, Momma!</h2>
+      <p class="poem-author">by your son, who is still in the stomach</p>
+
+      <p class="stanza">
+        O Mummy, O Mummy, you are so great,<br>
+        I am still inside you, so I cannot wait!<br>
+        Like a mango inside its yellow-green skin,<br>
+        I am also waiting to come out and begin.
+      </p>
+      <p class="stanza">
+        Your heartbeat I hear like a tabla at night,<br>
+        Dha dhin dhin dha &mdash; what a musical delight!<br>
+        Other babies hear lullabies, Mozart, and such,<br>
+        But your heartbeat alone is already too much.
+      </p>
+      <p class="stanza">
+        You carry me forward, you carry me back,<br>
+        You carry me sideways, in fact.<br>
+        Like a postman who carries a very big letter,<br>
+        You carry me daily, and daily get better.
+      </p>
+      <p class="stanza">
+        O Mummy, your womb is my five-star hotel,<br>
+        With room service, warmth, and a very nice smell.<br>
+        No checkout, no bill, no GST to be paid &mdash;<br>
+        This is the finest arrangement that God ever made.
+      </p>
+      <p class="stanza">
+        When you eat a samosa, I also feel joy.<br>
+        When you eat ice cream &mdash; aha! What a ploy!<br>
+        I kick and I somersault, I wiggle and spin,<br>
+        To tell you that life is so beautiful within.
+      </p>
+      <p class="stanza">
+        Some say I am tiny, some say I am small,<br>
+        But inside my heart I am ten meters tall.<br>
+        And when I come out on that glorious day,<br>
+        I will look at your face and have nothing to say &mdash;
+      </p>
+      <p class="stanza">
+        Because some emotions are too big for words,<br>
+        Like the migration of very emotional birds.<br>
+        I will simply hold your one finger so tight,<br>
+        And that, O my Mummy, will be alright.
+      </p>
+      <p class="stanza">
+        So thank you for everything &mdash; kicks and all,<br>
+        For being my world before I saw the world.<br>
+        I am coming soon, with my ten tiny toes,<br>
+        And a poem in my heart that only YOU knows.
+      </p>
+    </div>
+
+    <p class="footer">22 May 2026 &nbsp;&middot;&nbsp; With maximum love and minimal oxygen, Reyansh (ETA: very soon)</p>
+
+  </div>
+
+  <script>
+    var target = new Date('2026-05-22T00:00:00');
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function tick() {
+      var now = new Date();
+      var diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('countdown-grid').style.display = 'none';
+        document.getElementById('arrived-msg').style.display = 'block';
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-d').textContent = pad(d);
+      document.getElementById('cd-h').textContent = pad(h);
+      document.getElementById('cd-m').textContent = pad(m);
+      document.getElementById('cd-s').textContent = pad(s);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
